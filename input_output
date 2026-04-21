@@ -1,0 +1,79 @@
+==============================
+COMPILER DESIGN LAB
+INPUT & OUTPUT FILE
+===================
+
+---
+
+## EXP 9: SHIFT REDUCE PARSER
+
+Sample Input:
+Enter no. of productions: 1
+S->aSb
+Enter input: ab
+
+Sample Output:
+Stack   Input   Action
+$a      b$      Shift a
+$ab     $       Shift b
+$S      $       Reduce S->aSb
+$S      $       Accept
+
+---
+
+## EXP 10: LR(0) ITEMS (CLOSURE)
+
+Sample Input:
+Enter number of productions: 2
+S->AB
+A->a
+
+Sample Output:
+LR(0) Items:
+S'->.S
+S->AB
+A->a
+
+---
+
+## EXP 11: INTERMEDIATE CODE REPRESENTATION
+
+Sample Input:
+Enter number of expressions: 2
+
+* a b t1
+
+- t1 c t2
+
+Sample Output:
+
+--- QUADRUPLE REPRESENTATION ---
+Op  Arg1 Arg2 Result
+
+* a    b    t1
+
+- t1   c    t2
+
+--- TRIPLE REPRESENTATION ---
+Index   Op  Arg1 Arg2
+0       +   a    b
+1       *   t1   c
+
+--- INDIRECT TRIPLE REPRESENTATION ---
+Pointer Statement
+0       (0)
+1       (1)
+
+---
+
+## EXP 12: SIMPLE CODE GENERATION
+
+Sample Input:
+Enter the expression: a=b+c
+
+Sample Output:
+
+--- Generated Code ---
+MOV b, R0
+ADD c, R0
+MOV R0, a
